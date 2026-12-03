@@ -22,7 +22,8 @@
       <p><a href="translations/">The novel's Spanish, with English translations</a>, Part by Part.</p>
       <p>The map needs JavaScript to draw.</p>
     </noscript>
-    <div id="root"></div>
+    <!-- React replaces this heading on mount with the app's own, so crawlers that read the HTML still find one. -->
+    <div id="root"><h1 class="visually-hidden">The Crossing: a reading map</h1></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
