@@ -9,7 +9,7 @@ The owner found About, How it's built, Data, Open questions and Credits too long
 
 ## Decision
 
-- **About opens with two short paragraphs, chosen by the owner.** They say why a geographer made the map, what it does, how sure its places are, and that it is one reader's best guess and open to corrections. "Why a map", "Further reading" and "More" are cut. The privacy details fold under "The details".
+- **About opens with two short paragraphs, chosen by the owner.** They say why a geographer made the map, what it does, how certain its locations are, and that they are a starting point, open to corrections. "Why a map", "Further reading" and "More" are cut. The privacy details fold under "The details".
 - **How it's built opens in the owner's voice**, as a geospatial developer building iteratively with AI tools under their direction. It names no one, so the portfolio question stays open (`docs/roadmap.md`). This amends decision 0037, which allowed "I" only at the top of About.
 - **The decision records stay on GitHub.** The page links to `docs/decisions` with a warning that the records contain spoilers. It no longer lists them, so the spoiler gate, the in-page Markdown renderer and the spoiler walk's check for shown records are removed.
 - **The architecture diagram is dropped from the page.** Design section 4.1 keeps it.

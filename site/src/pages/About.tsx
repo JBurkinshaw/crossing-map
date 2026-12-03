@@ -8,17 +8,17 @@ export function About() {
   return (
     <>
       <p className="lede">
-        <cite>The Crossing</cite> moves through real country on both sides of the border, but the book has no map.
-        McCarthy names towns, rivers and ranges, and measures the ground in days on horseback. As a geographer, I wanted
-        to know where these places are and to get a better feel for them. This site puts them on a map, follows each
-        journey stop by stop, and gives English translations of the novel’s Spanish. If you like, it hides everything
-        past the page you’ve reached.
+        <cite>The Crossing</cite> moves through real landscapes on both sides of the US/Mexico border, but the book has
+        no map. McCarthy names towns, rivers and ranges, and measures the ground in days on horseback. As a geographer, I
+        wanted to know where these places are and to get a better feel for them. This site maps those places and the
+        routes between them, follows each journey stop by stop, and gives English translations of the novel’s Spanish.
+        If you like, it hides everything past where you’ve read.
       </p>
       <p>
         Where the book names a place, a pin marks the best estimate of where it is. Where the book only describes a
-        place, the map shows the area its clues point to and says how sure it is. It’s one reader’s best guess, built
-        from open data with some help from geospatial analysis. I’m not an expert on McCarthy, the novel or the
-        borderlands. I’m pulling together what’s known, and making a place where others can add to it.
+        place, the map shows the area its clues point to and says how certain it is. The locations are worked out from
+        open data and geospatial analysis, as a starting point rather than the last word. I’m not an expert on
+        McCarthy, the novel or the borderlands. I’m pulling together what’s known, and making a place where others can add to it.
         {FEEDBACK_FORM && ' If you know better, you can suggest a correction from any place on the map.'}
       </p>
 
@@ -44,8 +44,8 @@ export function About() {
         its opening words.
       </p>
 
-      <h2>How sure is each place?</h2>
-      <p>Every place, route and area says how sure the map is about it.</p>
+      <h2>How certain are the locations?</h2>
+      <p>Every place, route and area says how certain the map is about it.</p>
       {/* The names match the cards (panel/certainty.ts); How it's built maps them to the data's values. */}
       <ul>
         <li>

@@ -10,7 +10,7 @@ A change is **released** when it is merged to `main`, which the public site serv
 
 #### Site
 
-- About, How it's built, Data, Open questions and Credits are shorter. About opens with why the map was made and what it is: one reader's best guess, open to corrections. How it's built says who built it and how, links to the decision records on GitHub instead of listing them, and folds each method's detail under "More" (decision 0086).
+- About, How it's built, Data, Open questions and Credits are shorter. About opens with why the map was made and what it is: a starting point, open to corrections. How it's built says who built it and how, links to the decision records on GitHub instead of listing them, and folds each method's detail under "More" (decision 0086).
 - Credits now says the English translations are not licensed, as `data/LICENSE` does (decision 0047). It said they were CC BY 4.0.
 
 #### Data

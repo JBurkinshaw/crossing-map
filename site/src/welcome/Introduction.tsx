@@ -23,8 +23,8 @@ export function Introduction({ titleId, onFinished, onNotYet, onClose, onMore }:
         A reading map of <cite>The Crossing</cite>
       </h2>
       <p>
-        Cormac McCarthy’s novel moves through real country on both sides of the border, from the New Mexico bootheel
-        into Sonora and Chihuahua, but it comes with no map. This site draws one: the journeys, stop by stop and
+        Cormac McCarthy’s novel moves through real landscapes on both sides of the US/Mexico border, from the New
+        Mexico bootheel into Sonora and Chihuahua, but it comes with no map. This site draws one: the journeys, stop by stop and
         episode by episode, on real geographic data.
       </p>
       <p>
