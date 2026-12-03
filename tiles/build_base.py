@@ -21,7 +21,8 @@ from tiles import BASE_ZOOMS, creeks, lakes, rivers
 
 OUT = TILES_OUT / "base.pmtiles"
 # Shown in the map's attribution; the Credits page and data/README.md list the same sources.
-ATTRIBUTION = ("Rivers, creeks and lakes in Mexico: Fuente: INEGI, Red Hidrográfica escala 1:50 000 edición 2.0, agosto de 2010; "
+ATTRIBUTION = ("Rivers, creeks and lakes in Mexico: Fuente: INEGI, Red Hidrográfica escala 1:50 000 "
+               "edición 2.0, agosto de 2010; "
                "US streams: USGS National Hydrography Dataset courtesy of the U.S. Geological Survey; "
                "county lines courtesy of the U.S. Census Bureau (cartographic boundary files); Made with Natural Earth")
 
