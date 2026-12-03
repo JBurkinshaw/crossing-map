@@ -92,8 +92,8 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-        "name": {"type": "string", "minLength": 1},
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable identifier."},
+        "name": {"type": "string", "minLength": 1, "description": "The name used on the map."},
         "name_in_text": {
           "type": ["string", "null"],
           "description": "Places: the book's own spellings where they differ from name, separated by semicolons."
@@ -152,32 +152,33 @@
           "enum": ["stop", "passing", "tale", "context", null],
           "description": "context: a real town the book never names, shown at every reading position so the map is not empty."
         },
-        "characters": {"type": "array", "items": {"enum": ["billy", "boyd", "wolf", "girl"]}},
+        "characters": {"type": "array", "items": {"enum": ["billy", "boyd", "wolf", "girl"]}, "description": "Who is there, or who travels the segment."},
         "journey": {"type": ["string", "null"], "pattern": "^J[1-7]$", "description": "Stops and route segments: their journey. Vignettes: the journey of the stop the drawing stands for; for a place, of its first stop in reading order (or, where no journey stops there, of the nearest stop in the drawing's episode). The map draws the drawings of other journeys lighter."},
-        "sequence": {"type": ["integer", "null"], "minimum": 1},
+        "sequence": {"type": ["integer", "null"], "minimum": 1, "description": "Stops and route segments: the order within the journey."},
         "place_ref": {
           "type": ["string", "null"],
           "description": "For a stop: the id of the place it stands for. For a vignette: the id of the stop or place it stands for, or of the journey leg (route segment) its point lies along (decision 0066)."
         },
-        "part": {"type": "integer", "minimum": 1, "maximum": 4},
-        "episode": {"oneOf": [{"$ref": "#/$defs/episode"}, {"type": "null"}]},
-        "first_seen": {"$ref": "#/$defs/episode"},
-        "pages": {"type": "array", "items": {"type": "string"}},
-        "certainty": {"enum": ["located", "approximate", "inferred", "reported"]},
+        "part": {"type": "integer", "minimum": 1, "maximum": 4, "description": "The Part of the novel, 1 to 4."},
+        "episode": {"oneOf": [{"$ref": "#/$defs/episode"}, {"type": "null"}], "description": "The Part and episode where it happens, for example 1-09."},
+        "first_seen": {"$ref": "#/$defs/episode", "description": "The earliest episode in which the feature may appear. The map hides it from readers who have not reached that episode."},
+        "pages": {"type": "array", "items": {"type": "string"}, "description": "Pages in the Vintage paperback."},
+        "certainty": {"enum": ["located", "approximate", "inferred", "reported"], "description": "How sure the map is: located (named and found), approximate (the point stands in for something bigger), inferred (worked out from clues) or reported (a character tells of it)."},
         "travel": {
           "enum": ["foot", "truck", "car", "bus", "train", "reported", null],
           "description": "Route segments: how the leg was travelled. Null for horseback (on J1, the wolf on foot); reported where the book only tells of the leg in summary or through someone else's account."
         },
-        "uncertainty_m": {"type": ["number", "null"], "minimum": 0},
+        "uncertainty_m": {"type": ["number", "null"], "minimum": 0, "description": "A rough radius of doubt, in metres."},
         "method": {
-          "enum": ["gazetteer", "computed", "hand-drawn", "narrated-path", "modeled", "schematic", "generated"]
+          "enum": ["gazetteer", "computed", "hand-drawn", "narrated-path", "modeled", "schematic", "generated"],
+          "description": "How the geometry was made: a gazetteer match, computed, hand-drawn, a path the text names, modelled, a schematic curve, or generated from elevation."
         },
-        "source": {"type": "string", "minLength": 1},
-        "source_id": {"type": ["string", "null"]},
-        "source_licence": {"type": "string", "minLength": 1},
-        "note_safe": {"type": "string"},
-        "note_full": {"type": ["string", "null"]},
-        "reasoning": {"type": ["string", "null"]},
+        "source": {"type": "string", "minLength": 1, "description": "Where the geometry or name came from."},
+        "source_id": {"type": ["string", "null"], "description": "The feature's identifier in that source."},
+        "source_licence": {"type": "string", "minLength": 1, "description": "The licence of that source."},
+        "note_safe": {"type": "string", "description": "A short note in this site's own words that gives nothing away."},
+        "note_full": {"type": ["string", "null"], "description": "A note that may tell of later episodes. The map shows it only when the reader shows everything."},
+        "reasoning": {"type": ["string", "null"], "description": "Inferred features: the clues used, in plain words."},
         "synopsis": {
           "type": ["string", "null"],
           "description": "Stops: what happens at the stop, in one to three sentences of the site's own words, up to the end of its episode (decision 0051). Null where none is written yet."
@@ -259,7 +260,7 @@
             }
           }
         },
-        "photo_ids":{"type": "array", "items": {"type": "string"}},
+        "photo_ids":{"type": "array", "items": {"type": "string"}, "description": "The photos shown on the card, by their id in photos.json."},
         "vignette": {"type": ["string", "null"], "description": "Vignettes: the drawing's name in the map sprite."},
         "stands_for": {"type": "string", "description": "Vignettes: what the drawing stands for in the book."},
         "label": {"type": "string", "description": "Vignettes: the short caption drawn under the drawing."},
@@ -283,9 +284,9 @@
         },
         "size": {"enum": ["small", "medium", "large"], "description": "Mountain glyphs: size class from prominence."},
         "glyph": {"type": "integer", "minimum": 1, "description": "Mountain glyphs: which drawn shape."},
-        "flip": {"type": "boolean"},
-        "glyph_scale": {"type": "number"},
-        "glyph_rotate": {"type": "number"},
+        "flip": {"type": "boolean", "description": "Mountain glyphs: whether the drawing is mirrored."},
+        "glyph_scale": {"type": "number", "description": "Mountain glyphs: the drawing's scale, set by a fixed rule so the same summit always looks the same."},
+        "glyph_rotate": {"type": "number", "description": "Mountain glyphs: the drawing's small turn, in degrees, set by the same rule."},
         "name_code": {
           "type": ["string", "null"],
           "description": "Mountain glyphs: the matched name's GeoNames code or GNIS class (gnis:<class>)."

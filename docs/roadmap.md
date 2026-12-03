@@ -12,20 +12,19 @@ Tags say who moves each item:
 ## 1. Launch
 
 1. **[owner]** Merge into `main`, or launch on `/preview/`. `main` and the public root still show stage 2 with `tiles-v2`, and stages 3 to 8 are not merged.
-2. **[owner]** Check the preview, which localhost cannot test: the MapTiler logo, Satellite, Topo, Compare (including in Tilted), and Satellite tint against the key's allowed origins; and a one-handed phone test.
-3. **[owner]** Sign off the stage 4 place checklists (`review/stage-4/batch-a/checklist.md`, `review/stage-4/batch-b/checklist.md`) and tick the acceptance criteria (section 9 below).
-4. **[owner]** A courtesy note to James Bell is optional. (Joe Hazelton gave permission on 2026-11-16, asking only for credit.)
-5. **[owner]** Soft launch to a few readers, testing spoiler mode and the inferred places. Send the McCarthy Society a link as a courtesy and offer the data back. Then post on r/cormacmccarthy (draft in `private/launch/reddit-post.md`; it needs the link and two screenshots, vintage and Compare) after reading the self-promotion rules, and reply in the 2024 Gaia-map thread. Log every correction in the changelog with credit.
-6. **[build]** Once the Reddit post is up, link it from the About page as the place to discuss the map, with a note that it may hold spoilers (decision 0044).
+2. **[owner]** The stage 4 place checklists (`review/stage-4/batch-a/checklist.md`, `review/stage-4/batch-b/checklist.md`) are deferred past the release, by the owner on 2026-12-02. Every card says how sure its place is and links to the correction form, so readers' corrections feed the review. Sign them off after the soft launch. The acceptance criteria are signed off (section 9).
+3. **[owner]** A courtesy note to James Bell is optional. (Joe Hazelton gave permission on 2026-11-16, asking only for credit.)
+4. **[owner]** Soft launch to a few readers, testing spoiler mode and the inferred places. Send the McCarthy Society a link as a courtesy and offer the data back. Then post on r/cormacmccarthy (draft in `private/launch/reddit-post.md`; it needs the link and two screenshots, vintage and Compare) after reading the self-promotion rules, and reply in the 2024 Gaia-map thread. Log every correction in the changelog with credit.
+5. **[build]** Once the Reddit post is up, link it from the About page as the place to discuss the map, with a note that it may hold spoilers (decision 0044).
 
 ## 2. Decisions pending
 
 These were "open questions" in the build plan; they are project decisions, not questions about places. Questions about places are in `data/open-questions.json` and [`open-questions.md`](open-questions.md).
 
-- **[owner] Licences.** CC BY 4.0 for the data and notes (decision 0045) and MIT for the code (except the GPL-3.0 hachure folder) are settled; the owner confirmed MIT on 2026-11-18. Left: tick the checklist in `review/licences/README.md`, and decide whether a portfolio link on How it's built keeps the site within MapTiler's non-commercial free plan. [`licensing.md`](licensing.md) explains both licences.
+- **[owner] Licences.** CC BY 4.0 for the data and notes (decision 0045) and MIT for the code (except the GPL-3.0 hachure folder) are settled; the owner confirmed MIT on 2026-11-18. The checklist in `review/licences/README.md` is signed off (2026-12-02). Left: MapTiler's terms do not define commercial use, so ask MapTiler before adding a portfolio link to How it's built. [`licensing.md`](licensing.md) explains both licences.
 - **[owner] Search Console and Bing.** After the merge to `main`, add a Domain property for `thecrossingmap.com` in Google Search Console (a TXT record at Porkbun), submit `https://thecrossingmap.com/sitemap.xml`, and import the site into Bing Webmaster Tools.
 - **[decide] Name.** "Map Enough" (from the trilogy's last line) or "The Crossing: A Reading Map". The domain is settled: `thecrossingmap.com` (decision 0003).
-- **[decide] Portfolio framing.** Should How it's built carry the owner's name and links, or stay anonymous with a link in the footer?
+- **[decide] Portfolio framing.** How it's built now opens in the owner's voice, as a geospatial developer, with no name (decision 0086). Left: should it carry the owner's name and links, or stay anonymous with a link in the footer?
 - **[decide] Vignette drawing.** Draw or trace them, or commission an illustrator for a consistent set of about 30.
 - **[decide] Relief tool (P2).** Is about $100 for Eduard acceptable if a test on the Peloncillos looks much better?
 - **[decide] Spoiler mode.**
@@ -85,7 +84,7 @@ Decisions 0060 to 0062 record what was built. Still open:
 - **[decide] Zoom buttons on phones.** They were dropped with the scale (decision 0060). A pinch zooms, a double tap zooms in and Home zooms out to the journey, but nothing zooms out one step with a single tap, which WCAG 2.5.1 asks for. Bring back zoom out alone, both, or neither?
 - **[decide] The base map's roads read as routes.** They are thin dashed lines, and with the other journeys hidden on a phone they look like faint journeys. Redraw them (dotted, or in the hachures' brown), or leave them?
 - **[decide] Units.** They are in the Map menu with the views. They belong with the reader's tools, but the drawer has no spare place for them.
-- **[build] How it's built: the content,** then links from each method to the map in the state that shows it (the Oblique view, the hachures at zoom 12, an inferred area with its reasoning). The page is now linked from the panel's header. The owner wants to work on what it says first.
+- **[build] How it's built: links to the map** from each method, in the state that shows it (the Oblique view, the hachures at zoom 12, an inferred area with its reasoning). The content was settled with the owner (decision 0086).
 - **[build] The first load on a phone.** `tools/first-load.mjs` on 18 November 2026, three runs with Lighthouse's mobile throttling: map ready in 14.7 s, drawn in 16.5 s, 2,135 kB in 35 requests. By size: the 2x sprite 740 kB, terrain tiles 578 kB, script 421 kB, story data 249 kB. Desktop, unthrottled: 1.6 s. The sprite is the first thing to cut: split the drawings from the summit glyphs so they load after the map, or quantise the PNG (needs `pngquant` or `oxipng`, and `spreet` to rebuild). The terrain tile size is the second (see "The drawer" above). The story data is already at five decimal places, and the translations are 30 kB gzipped, so neither is worth deferring.
 - **[owner] In-app browsers.** Open the preview from a Reddit post and a Messenger chat on iOS and Android. Check the drawer's heights, that reading progress survives a second visit, and whether two fingers can turn the map (there is no control to turn it north again).
 - **[owner] Usability tests before the Reddit post.** Three rounds, three readers from each audience (a first-time reader, a McCarthy reader, a map person), on their own phones, thinking aloud, with fixes between rounds. Tasks: say what the site is after five seconds, set the map for page 60 so it spoils nothing, find where the wolf crosses the border, say what a dashed line means, see a place on satellite, find out how sure the map is about a stop. Note whether each finds the key and the Map button unprompted.
@@ -197,15 +196,15 @@ Pick by demand, not in order.
 
 ## 9. Acceptance criteria
 
-The criteria are in [`design.md`, section 11](design.md#11-acceptance-criteria). Status on 2026-11-14 (ticking is the owner's sign-off):
+The criteria are in [`design.md`, section 11](design.md#11-acceptance-criteria). Signed off by the owner on 2026-12-02 for the release, after the checks on the preview:
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
 | Every feature has `certainty`, `source`, `source_licence`, `first_seen` | Met | All 1,546 features in places, stops, areas, journeys, mountain glyphs, and vignettes; `crossing.validate` enforces it through the schemas |
 | Nothing past the reader's progress shows anywhere; automated test | Met | `site/src/spoiler/leak.test.ts` runs the spoiler filters on the data at all 43 reading positions with the site's tests, and `tools/spoiler-leak.mjs` walks the site through all 41 episodes and checks story layers, map filters, markers, panel text, every stop, links and saved places past progress, "Read on", search, cards, translations, the layer key, glyphs, vignettes, the views, the phone drawer, the progress dialog, and every page (decision 0054). CI runs the data half before every deploy. The walk is paused in CI and runs locally before a release (decision 0054) |
-| Attribution where shown and on the Credits page; MapTiler logo on satellite | Mostly met | Each tile archive carries its credit, and each photo has a TASL credit on its card and on the Credits page (decision 0067). The MapTiler logo must be checked on the preview |
+| Attribution where shown and on the Credits page; MapTiler logo on satellite | Met | Each tile archive carries its credit, and each photo has a TASL credit on its card and on the Credits page (decision 0067). The owner checked the MapTiler logo on the preview, and the licence checklist is signed off (`review/licences/README.md`) |
 | No passage of the novel in the repo or the built site | Met | `crossing.echo_check` scans tracked text and the built site (it skips in CI, where the private text is absent) |
 | Downloads validate and open in QGIS | Met | `crossing.validate`; every GeoJSON and GeoParquet file opens with `ogrinfo` |
 | Vintage map works with MapTiler unreachable | Met | Locally MapTiler always refuses, and the vintage map, views, search, and pages work |
-| One-handed phone test and keyboard-only use | Mostly met | 33 of 34 keyboard checks pass (the Compare swipe needs satellite). Open items are in section 3, stage 6. The phone test is the owner's |
-| $0 a month at 10,000 visits | Met by design | Pages and release assets are free; MapTiler pauses at its limits. The tile set is about 285 MB per build, and Pages' 1 GB limit counts `main` and the preview together |
+| One-handed phone test and keyboard-only use | Met | 33 of 34 keyboard checks pass locally; the last, the Compare swipe, needs satellite and was checked on the preview with the owner's phone test. Leftovers are in section 3, stage 6 |
+| $0 a month at 10,000 visits | Met by design | Pages and release assets are free; MapTiler pauses at its limits. The tile set (`tiles-v12`) is about 545 MB. Pages' 1 GB limit counts `main` and the preview together, and the deploy ships one copy when both pin the same release |

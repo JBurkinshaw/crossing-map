@@ -100,6 +100,7 @@ Each record has four parts: **Context** (the problem), **Decision** (what we do)
 | 0083 Visits counted with GoatCounter, and a Privacy section | accepted; the `ref` tag added by 0084 |
 | 0084 Search engines and link previews | accepted |
 | 0085 Static pages of the translations, for search engines | accepted |
+| 0086 Shorter About pages, and the decision log on GitHub | accepted |
 
 ## Template
 

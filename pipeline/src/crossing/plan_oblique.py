@@ -116,7 +116,7 @@ STORY = ("stops", "places", "areas", "journeys", "vignettes")
 # Archives over this size are split, by groups of whole strips, to stay under the design's 100 MB per file.
 MAX_ARCHIVE_MB = 95
 # Shown in the map's attribution while the Oblique view is on.
-ATTRIBUTION = ("Streams: Fuente: INEGI, Red Hidrográfica escala 1:50 000 edición 2.0; "
+ATTRIBUTION = ("Streams: Fuente: INEGI, Red Hidrográfica escala 1:50 000 edición 2.0, agosto de 2010; "
                "USGS National Hydrography Dataset courtesy of the U.S. Geological Survey; "
                "county lines courtesy of the U.S. Census Bureau (cartographic boundary files); "
                f"Made with Natural Earth; {RELIEF_ATTRIBUTION}; {landcover.NOTICE}")

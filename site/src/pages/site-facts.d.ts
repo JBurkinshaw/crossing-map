@@ -1,13 +1,6 @@
 // Written at build time by scripts/site-facts.ts.
 declare module 'virtual:site-facts' {
   type Counts = Record<string, number>
-  type Column = {
-    name: string
-    type: string | string[] | null
-    values: unknown[] | null
-    description: string | null
-    required: boolean
-  }
   const facts: {
     layers: {
       name: string
@@ -18,7 +11,6 @@ declare module 'virtual:site-facts' {
       certainty: Counts
       source: Counts
       method: Counts
-      columns: Column[]
     }[]
     files: { file: string; bytes: number | null }[]
     schemas: string[]

@@ -87,7 +87,7 @@ export default function Pages({ route, questions, reached, spoilers, stops, spok
           {page.title}
         </h1>
         {route === '/about' && <About />}
-        {route === '/about/how-its-built' && <HowItsBuilt spoilers={spoilers} />}
+        {route === '/about/how-its-built' && <HowItsBuilt />}
         {route === '/itinerary' && <Itinerary stops={stops} spoken={spoken} reached={reached} spoilers={spoilers} />}
         {route === '/open-questions' && <OpenQuestions questions={questions} />}
         {route === '/data' && <Data />}

@@ -11,9 +11,9 @@ const LAYERS: Record<string, string> = {
   journeys: 'Route segments between consecutive stops, for all seven journeys: narrated paths, modelled paths and schematic curves.',
   mountain_glyphs: 'Summits and passes found in the Copernicus elevation model, named from GNIS and GeoNames.',
   landforms: 'Lines along the long axis of ranges, valleys, plains and mesas, for lettering their names.',
-  water_places: 'Springs, tanks, ranches and stations within 20 km of the journeys, from GNIS and GeoNames. The few the book names point to their own entry in the places layer.',
-  context_places: 'Forts, ghost towns, mines, sawmills, churches, cemeteries, post offices, corrals, named wells, dry lakes and flats within 20 km of the journeys, from GNIS (with its 2021 national file) and GeoNames. None is dated: see the caveats.',
-  vignettes: 'Anchors for the map’s drawings, each on or near the stop or place it stands for, or at a point along a journey leg, with the side of the pin it is drawn on (beside the place, not on it, and not to scale), its label and its credit.',
+  water_places: 'Springs, tanks, ranches and stations within 20 km of the journeys, from GNIS and GeoNames.',
+  context_places: 'Forts, ghost towns, mines and other period places within 20 km of the journeys, from GNIS and GeoNames. None is dated.',
+  vignettes: 'Where the map’s drawings are anchored, with each drawing’s label and credit.',
 }
 
 // The other published files, by name.
@@ -23,33 +23,6 @@ const FILES: Record<string, string> = {
   'open-questions.json': 'the judgement calls about where something is, each with the other reading.',
   'elsewhere.json': 'places the book names that lie beyond the map.',
   'photos.json': 'the photos on the cards, by place, each with its credit and licence. The photos keep their own licences.',
-}
-
-// What each shared property means (design section 6); the schema's own descriptions are used where it has them.
-const FIELDS: Record<string, string> = {
-  id: 'Stable identifier.',
-  name: 'Name used on the map.',
-  kind: 'What the feature is: town, ranch, river crossing, route segment, peak and so on.',
-  characters: 'Who is there or travels the segment.',
-  journey: 'Journey J1 to J7.',
-  sequence: 'Order within the journey.',
-  part: 'Part of the novel, 1 to 4.',
-  episode: 'Part and episode where it happens, for example 1-09.',
-  first_seen: 'The earliest episode in which the feature may appear.',
-  certainty: 'located, approximate, inferred or reported (How it’s built maps each to the plain words the site shows).',
-  uncertainty_m: 'Rough radius of doubt, in metres.',
-  method: 'How the geometry was made: gazetteer match, computed, hand-drawn, a path the text names, modelled, schematic curve, or generated from elevation.',
-  source: 'Where the geometry or name came from.',
-  source_id: 'The feature’s identifier in that source.',
-  source_licence: 'The licence of that source.',
-  note_safe: 'A short note in this site’s own words that gives nothing away.',
-  reasoning: 'For inferred features: the clues used, in plain words.',
-}
-
-function typeLabel(type: string | string[] | null, values: unknown[] | null): string {
-  if (values) return `one of ${values.map((v) => (v === null ? 'null' : String(v))).join(', ')}`
-  const kinds = (Array.isArray(type) ? type : [type ?? 'text']).map((k) => (k === 'array' ? 'list of text' : k === 'string' ? 'text' : k))
-  return kinds.join(' or ')
 }
 
 export function Data() {
@@ -118,7 +91,7 @@ export function Data() {
           <a href={`${DATA_URL}LICENSE`}>LICENSE</a>: CC BY 4.0, except the novel’s Spanish and the English translations of it.
         </li>
         <li>
-          The JSON Schemas the files are checked against:{' '}
+          The JSON Schemas the files are checked against, which say what each property means:{' '}
           {facts.schemas.map((file, i) => (
             <span key={file}>
               {i > 0 && ', '}
@@ -151,39 +124,6 @@ places = geopandas.read_parquet("places.parquet")`}
       </pre>
       <p>QGIS opens the files directly, as it does any vector layer, when its GDAL has the Parquet driver.</p>
 
-      <h2>Schemas</h2>
-      <p>
-        Every story layer shares one property schema. A layer uses the properties below; in GeoParquet each is a
-        column of the same name, and lists are list columns. Starred properties are required.
-      </p>
-      {facts.layers.map((l) => (
-        <details key={l.name} className="record">
-          <summary>{layerLabel(l.name)}</summary>
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Property</th>
-                  <th scope="col">Type</th>
-                  <th scope="col">Meaning</th>
-                </tr>
-              </thead>
-              <tbody>
-                {l.columns.map((c) => (
-                  <tr key={c.name}>
-                    <th scope="row">
-                      <code>{c.name}</code>
-                      {c.required ? ' *' : ''}
-                    </th>
-                    <td>{typeLabel(c.type, c.values)}</td>
-                    <td>{c.description ?? FIELDS[c.name] ?? ''}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      ))}
       <p>
         The pipeline that builds these files is in the <a href={REPO_URL}>repository</a>.
       </p>

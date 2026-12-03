@@ -144,14 +144,6 @@
   cursor: pointer;
 }
 
-.record-number {
-  font-variant-numeric: tabular-nums;
-}
-
-.record > :not(summary) {
-  margin-left: 1.2em;
-}
-
 .credits dt {
   margin-top: 12px;
   font-style: italic;
@@ -165,56 +157,6 @@
   margin: 6px 0 0;
   padding-left: 10px;
   border-left: 2px solid var(--ink);
-}
-
-/* The architecture diagram, in the map's ink. */
-.architecture {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 8px 0;
-}
-
-.architecture text {
-  fill: var(--ink);
-  font-family: inherit;
-  white-space: pre;
-}
-
-.ink-line {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.4;
-}
-
-.ink-line.thin {
-  stroke-width: 0.6;
-}
-
-.ink-line.dashed {
-  stroke-dasharray: 6 3;
-}
-
-.ink-fill {
-  fill: var(--ink);
-}
-
-.ink-title {
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.ink-text {
-  font-size: 14px;
-}
-
-.ink-text.small {
-  font-size: 12px;
-}
-
-.ink-text.italic {
-  font-style: italic;
 }
 
 /* The Itinerary page: each journey's stops, numbered, with a stop's name as a small heading. */
