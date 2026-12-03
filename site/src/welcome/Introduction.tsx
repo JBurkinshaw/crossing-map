@@ -25,7 +25,7 @@ export function Introduction({ titleId, onFinished, onNotYet, onClose, onMore }:
       <p>
         Cormac McCarthy’s novel moves through real landscapes on both sides of the US/Mexico border, from the New
         Mexico bootheel into Sonora and Chihuahua, but it comes with no map. This site draws one: the journeys, stop by
-        stop and episode by episode, on real geographic data.
+        stop, on real geographic data.
       </p>
       <p>
         Much of the dialogue is in Spanish, and every line has the site’s own English translation. Type any Spanish
