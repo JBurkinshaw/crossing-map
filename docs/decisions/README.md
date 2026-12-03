@@ -101,6 +101,7 @@ Each record has four parts: **Context** (the problem), **Decision** (what we do)
 | 0084 Search engines and link previews | accepted |
 | 0085 Static pages of the translations, for search engines | accepted |
 | 0086 Shorter About pages, and the decision log on GitHub | accepted |
+| 0087 Begin from the opening view, at zoom 11 | accepted |
 
 ## Template
 

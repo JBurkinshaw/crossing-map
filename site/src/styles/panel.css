@@ -163,6 +163,15 @@
   cursor: default;
 }
 
+/* Begin or Continue, in the opening view: the one way in, so in full ink (decision 0087). */
+.stepper button.begin,
+.drawer .stepper button.begin {
+  flex: 1;
+  padding: 6px 12px;
+  color: var(--paper);
+  background: var(--ink);
+}
+
 .stop-list {
   margin: 0;
   padding-left: 1.6em;

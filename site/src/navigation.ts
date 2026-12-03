@@ -18,26 +18,28 @@ import { bounds, byId, clickResult, corridorBounds, journeyStops, journeysOf, ne
 
 // `stepping` is true once the reader steps from stop to stop; the road ahead then fades (design 9, data dimming).
 // `crossedFrom` is the journey Back or Next just left, until the reader moves again: the stop says so.
-type State = { journey: string; stopIndex: number; stepping: boolean; crossedFrom?: string }
+// `begun` is false while the map shows the opening view: the panel offers Begin or Continue in place of Back and
+// Next (decision 0087). Any move the reader makes begins. Only the opening `goto` leaves it as it was.
+export type State = { journey: string; stopIndex: number; stepping: boolean; begun: boolean; crossedFrom?: string }
 type Action =
   | { type: 'journey'; journey: string }
   | { type: 'stop'; index: number }
   | { type: 'cross'; journey: string; index: number }
-  | { type: 'goto'; journey: string; index: number; stepping: boolean }
+  | { type: 'goto'; journey: string; index: number; stepping: boolean; opening?: boolean }
   | { type: 'home' }
 
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'journey':
-      return { journey: action.journey, stopIndex: 0, stepping: false }
+      return { journey: action.journey, stopIndex: 0, stepping: false, begun: true }
     case 'stop':
-      return { journey: state.journey, stopIndex: action.index, stepping: true }
+      return { journey: state.journey, stopIndex: action.index, stepping: true, begun: true }
     case 'cross':
-      return { journey: action.journey, stopIndex: action.index, stepping: true, crossedFrom: state.journey }
+      return { journey: action.journey, stopIndex: action.index, stepping: true, begun: true, crossedFrom: state.journey }
     case 'goto':
-      return { journey: action.journey, stopIndex: action.index, stepping: action.stepping }
+      return { journey: action.journey, stopIndex: action.index, stepping: action.stepping, begun: state.begun || !action.opening }
     case 'home':
-      return { ...state, stepping: false }
+      return { ...state, stepping: false, begun: true }
   }
 }
 
@@ -58,11 +60,13 @@ function frameOpening(map: MapRef | null) {
   map?.fitBounds([[w, s], [e, n]], { padding: framePadding(), duration: 0 })
 }
 
-// To a point, closer in if the map is far out; to an area or line, framed.
-function flyToFeature(map: MapRef | null, f: StoryFeature) {
+// To a point, closer in if the map is far out; to an area or line, framed. Begin and Continue come in closer, to
+// zoom 11, where the hachures, land cover and drawings show in full (decision 0087).
+const BEGIN_ZOOM = 11
+function flyToFeature(map: MapRef | null, f: StoryFeature, minZoom = 9) {
   if (!map) return
   if (f.geometry.type === 'Point') {
-    map.flyTo({ center: f.geometry.coordinates as [number, number], zoom: Math.max(map.getZoom(), 9), duration: motion(1600) })
+    map.flyTo({ center: f.geometry.coordinates as [number, number], zoom: Math.max(map.getZoom(), minZoom), duration: motion(1600) })
   } else {
     map.fitBounds(bounds([f]), { padding: 60, maxZoom: 11, duration: motion(1600) })
   }
@@ -83,7 +87,8 @@ type Options = {
 }
 
 export function useNavigation({ mapRef, story, flat, translations, progress, showCard }: Options) {
-  const [state, dispatch] = useReducer(reducer, { journey: 'J1', stopIndex: 0, stepping: false })
+  // A shared link with a #map= view opens on that view, not the opening view, so it has begun.
+  const [state, dispatch] = useReducer(reducer, { journey: 'J1', stopIndex: 0, stepping: false, begun: !!hashParam('map') })
   const [selection, setSelection] = useState<Selection>(null)
   const [translationId, setTranslationId] = useState<string | null>(null)
 
@@ -131,7 +136,7 @@ export function useNavigation({ mapRef, story, flat, translations, progress, sho
         const fromLink = framed.current === 'from-link'
         const opening = framed.current === null
         framed.current = at.journey
-        dispatch({ type: 'goto', journey: at.journey, index, stepping: true })
+        dispatch({ type: 'goto', journey: at.journey, index, stepping: true, opening })
         if (opening) frameOpening(mapRef.current)
         else if (!fromLink) flyToFeature(mapRef.current, list[index])
         return
@@ -172,6 +177,14 @@ export function useNavigation({ mapRef, story, flat, translations, progress, sho
     setSelection(null)
     setTranslationId(null)
     flyTo(stop)
+  }
+
+  // From the opening view to the stop in focus: the start of the book, or the stop the reader reached most recently.
+  const begin = () => {
+    const stop = stops[stopIndex]
+    if (!stop) return
+    dispatch({ type: 'stop', index: stopIndex })
+    flyToFeature(mapRef.current, stop, BEGIN_ZOOM)
   }
 
   // A stop of any journey, from search or a translation: that journey comes into focus at that stop.
@@ -265,6 +278,8 @@ export function useNavigation({ mapRef, story, flat, translations, progress, sho
     stops,
     stopIndex,
     stepping: state.stepping,
+    begun: state.begun,
+    begin,
     crossedFrom: state.journey === journey ? state.crossedFrom : undefined,
     previousJourney,
     nextJourney,

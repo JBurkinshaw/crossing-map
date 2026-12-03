@@ -59,6 +59,9 @@ type Props = {
   currentTranslation: string | null
   onJourney: (journey: string) => void
   onStop: (index: number) => void
+  // False while the map shows the opening view: Begin or Continue stands in for Back and Next (decision 0087).
+  begun: boolean
+  onBegin: () => void
   // Whether "How this was placed" is open: App holds it, so it stays as the reader left it between stops.
   placementOpen: boolean
   onPlacement: (open: boolean) => void
@@ -75,7 +78,7 @@ export function Panel(props: Props) {
   const { header, search, card, failed, failures, journey, journeys, elsewhere, stops, stopIndex, spokenAtStop, currentTranslation, onJourney, onStop } = props
   const { spokenOnRoad, onShowRoad, stopHasArea, onShowArea, readOn, onReadOn } = props
   const { phone, drawer, onDrawer, units, questions, placementOpen, onPlacement, episodes, reached } = props
-  const { spanishOpen, onSpanish, previousJourney, nextJourney, crossedFrom, stopPhotos } = props
+  const { spanishOpen, onSpanish, previousJourney, nextJourney, crossedFrom, stopPhotos, begun, onBegin } = props
   const stop = stops[stopIndex]
   // At a journey's ends, Back and Next go on to the journey before or after (decision 0058).
   const backTo = stopIndex === 0 ? previousJourney : null
@@ -110,7 +113,7 @@ export function Panel(props: Props) {
     if (!toHeading.current) return
     toHeading.current = false
     heading.current?.focus()
-  }, [reached, stopIndex])
+  }, [reached, stopIndex, begun])
 
   // What the site is, the page a new reader wants first, and the page that shows the craft. The footer links hold
   // the rest.
@@ -316,6 +319,25 @@ export function Panel(props: Props) {
     </div>
   )
 
+  // The opening view's way in: the start of the book, or the stop the reader reached most recently.
+  const atStart = journey === journeys[0]?.id && stopIndex === 0
+  const beginButton = stop && (
+    <div className="stepper">
+      <button
+        type="button"
+        className="begin"
+        onClick={() => {
+          toHeading.current = true
+          onBegin()
+        }}
+      >
+        {atStart ? `Begin: ${JOURNEYS[journey] ?? journey}` : `Continue: ${stop.properties.name}`}
+      </button>
+    </div>
+  )
+  const way = begun ? stepper : beginButton
+  const stopShown = begun && stopSection
+
   const stopList = stops.length > 0 && (
     <details className="more all-stops">
       <summary>All stops ({stops.length})</summary>
@@ -353,10 +375,10 @@ export function Panel(props: Props) {
   // journey, stops, search), then what the site is and its pages.
   if (phone) {
     return (
-      <Drawer label="Journey" height={drawer} onHeight={onDrawer} peek={stepper} subject={stop?.properties.id}>
+      <Drawer label="Journey" height={drawer} onHeight={onDrawer} peek={way} subject={stop?.properties.id}>
         {failure}
         {card}
-        {stopSection}
+        {stopShown}
         {header}
         {journeyPick}
         {stopList}
@@ -375,10 +397,10 @@ export function Panel(props: Props) {
       {search}
       {journeyPick}
       {failure}
-      {stepper}
+      {way}
       {stopList}
       {card}
-      {stopSection}
+      {stopShown}
       {elsewhereList}
       {links}
     </aside>

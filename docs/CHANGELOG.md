@@ -6,6 +6,12 @@ A change is **released** when it is merged to `main`, which the public site serv
 
 ## Unreleased
 
+### 2026-12-03
+
+#### Site
+
+- The map opens with a Begin button in place of Back and Next, or Continue for a reader part way through the book. It flies to the first stop of J1, or to the stop the reader reached most recently, at zoom 11, where the hachures, land cover and drawings show in full. Back, Next and the stop's text follow (decision 0087).
+
 ### 2026-12-02
 
 #### Site

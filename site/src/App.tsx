@@ -260,6 +260,8 @@ export default function App() {
           currentTranslation={translationId}
           onJourney={nav.onJourney}
           onStop={nav.goToStop}
+          begun={nav.begun}
+          onBegin={nav.begin}
           placementOpen={placementOpen}
           onPlacement={setPlacementOpen}
           spanishOpen={spanishOpen}
