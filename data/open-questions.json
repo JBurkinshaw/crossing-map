@@ -1,0 +1,332 @@
+[
+ {
+  "id": "q-sierra-de-la-madera",
+  "title": "Which Sierra de la Madera?",
+  "first_seen": "1-04",
+  "features": [
+   "place-sierra-de-la-madera",
+   "j1-sierra-de-la-madera"
+  ],
+  "shown": "The Sky Island range near Cumpas, west of the Río Bavispe.",
+  "other": "Bell (2000) and Joe Hazelton's map take the Sierra de la Madera on the upper Río Bavispe, 81 km north-east.",
+  "why": "From that range the wolf would reach the border without crossing the Río Bavispe, which the book has her do."
+ },
+ {
+  "id": "q-bavispe-crossing",
+  "title": "Where did the wolf cross the Río Bavispe?",
+  "first_seen": "1-04",
+  "features": [
+   "j1-bavispe-crossing",
+   "area-j1-bavispe-crossing"
+  ],
+  "shown": "On the river's western arm, below Villa Hidalgo, in an area along the river.",
+  "other": "The book names one crossing and no place.",
+  "why": "The Río Bavispe is one river bent into a long U, so her way north must cross it again on the eastern arm."
+ },
+ {
+  "id": "q-starvation-canyon",
+  "title": "Starvation Canyon: mouth or head?",
+  "first_seen": "1-04",
+  "features": [
+   "place-starvation-canyon",
+   "j1-starvation-canyon"
+  ],
+  "shown": "The canyon's head, the GNIS source point.",
+  "other": "Its mouth, 6.4 km north-west, the GNIS primary point.",
+  "why": "The book has the wolf work west to the head of the canyon, then south to Hog Canyon Spring, 2.4 km from the head."
+ },
+ {
+  "id": "q-clanton-foster",
+  "title": "Where between Clanton and Foster draws?",
+  "first_seen": "1-04",
+  "features": [
+   "place-clanton-draw",
+   "place-foster-draw",
+   "j1-clanton-foster",
+   "j1-foster-draw",
+   "area-j1-clanton-foster"
+  ],
+  "shown": "The kill at the head of Foster Draw, and the high country on the divide between the two draws, near their heads, in the Peloncillos.",
+  "other": "Their mouths on the Animas Valley floor, about 12 km east, or their middle reaches.",
+  "why": "The book puts the calf at the head of Foster Draw and the wolf in the high country between the draws. GNIS gives each draw a head point as well as its mouth."
+ },
+ {
+  "id": "q-nations-road",
+  "title": "The old Nations road",
+  "first_seen": "1-04",
+  "features": [
+   "j1-border-108-30",
+   "j1-whitewater-creek"
+  ],
+  "shown": "Not on the map.",
+  "other": "A crossing about a mile north of the line, near the Nations Tank on Whitewater Creek, from Bell's local informant.",
+  "why": "The book names the road and nothing else about it."
+ },
+ {
+  "id": "q-san-luis-gap",
+  "title": "Which gap through the San Luis Mountains?",
+  "first_seen": "1-04",
+  "features": [
+   "place-san-luis-mountains",
+   "place-san-luis-pass",
+   "j1-san-luis-mountains"
+  ],
+  "shown": "San Luis Pass, the range's named gap on her way north.",
+  "other": "Any other low ground through the range, or the range's GNIS point, 5.9 km south.",
+  "why": "The book has her go north through the range's gap, and Billy's father names her route as the San Luis Pass (1-01)."
+ },
+ {
+  "id": "q-animas-crossing",
+  "title": "Where does she leave the Animas Mountains?",
+  "first_seen": "1-04",
+  "features": [
+   "place-animas-mountains",
+   "j1-animas-mountains"
+  ],
+  "shown": "North from San Luis Pass up the range's western flank to the head of Taylor Draw, then down to the Animas Valley.",
+  "other": "A saddle on the western ridge, which the map showed before, or the range's own point by Animas Peak, 5.8 km north-east of the draw's head.",
+  "why": "The book names no pass. Billy's father says she came north up the range's western flank to where Taylor's Draw heads, then crossed the valley (1-01), and GNIS gives the draw's head."
+ },
+ {
+  "id": "q-pendletons",
+  "title": "Where was Pendleton's ranch?",
+  "first_seen": "1-04",
+  "features": [],
+  "shown": "Not on the map.",
+  "other": "About five miles north-west of Cloverdale, from Bell's local informant. Joe Hazelton's map agrees.",
+  "why": "No gazetteer names the ranch."
+ },
+ {
+  "id": "q-fitzpatrick-wells",
+  "title": "Fitzpatrick Wells",
+  "first_seen": "1-04",
+  "features": [],
+  "shown": "Not on the map.",
+  "other": "The end of Fitzpatrick Camp Road, about four miles east-south-east of Cloverdale (Bell, Joe Hazelton's map).",
+  "why": "The book names only the old road to the wells, and no gazetteer has them."
+ },
+ {
+  "id": "q-cloverdale-creek",
+  "title": "Where on Cloverdale Creek was the trap?",
+  "first_seen": "1-08",
+  "features": [
+   "place-cloverdale-creek",
+   "j1-cloverdale-creek",
+   "j2-cloverdale-creek"
+  ],
+  "shown": "Up the creek road, 8 km by road west-north-west of Cloverdale, where the road leaves the creek.",
+  "other": "The creek's point in GNIS, near its mouth south-east of Cloverdale.",
+  "why": "Billy turns west up the creek road from Cloverdale and rides on past an old dance platform, then two hours more to the trap."
+ },
+ {
+  "id": "q-cienega-springs",
+  "title": "Ciénega Springs and Government Draw",
+  "first_seen": "1-08",
+  "features": [],
+  "shown": "Not on the map.",
+  "other": "A Cienega Springs at the south end of the Animas Valley (GNIS), or north-east of Cloverdale (Bell's informant).",
+  "why": "They come in an old man's story, and the sources disagree."
+ },
+ {
+  "id": "q-cajon-bonito",
+  "title": "Where did Billy reach the Cajón Bonito?",
+  "first_seen": "1-09",
+  "features": [
+   "place-cajon-bonito",
+   "j2-cajon-bonito"
+  ],
+  "shown": "The stream's lower end, 47 km from Cloverdale.",
+  "other": "The upper canyon, 27 km south of Cloverdale, as on Joe Hazelton's map.",
+  "why": "Billy reaches the canyon a few hours after crossing the line."
+ },
+ {
+  "id": "q-eastern-escarpment",
+  "title": "Where on the eastern escarpment?",
+  "first_seen": "2-01",
+  "features": [
+   "j3-eastern-escarpment",
+   "area-j3-eastern-escarpment",
+   "place-llanos-de-carretas"
+  ],
+  "shown": "The escarpment west of the upper Bavispe, south-west of Huisiachepic, because he goes down to the river and rides north along it to the ford.",
+  "other": "The high ground west of Bavispe town, about 75 km north. It is the only stretch of the escarpment from which the Carretas Plain can be seen, its nearest edge some 56 km away.",
+  "why": "The book has him look east over the barranca to the Carretas Plain. From the stretch shown, the ranges east of the river hide the plain, so the view and the order of events point to different places. The map follows the order of events, the stronger clue for a route.",
+  "detail": "The view was tested from 617 points along the escarpment, one every 1.5 km, on the shape of the ground. From the stretch the map shows, the ranges east of the river stand higher than the escarpment and hide the plain entirely. Only two points west of Bavispe town see it well, its nearest edge 56 km away, close to the book's forty miles to a locomotive's smoke on the plain. The book's Carretas Plain may name the country beyond the ranges, not ground in sight.",
+  "other_at": {"coordinates": [-109.1531, 30.6668], "radius_km": 6, "label": "Where the plain can be seen"},
+  "evidence": [
+   {"label": "How the view was tested", "path": "review/experiments/escarpment-view/README.md"}
+  ]
+ },
+ {
+  "id": "q-huisiachepic",
+  "title": "Huisiachepic",
+  "first_seen": "2-01",
+  "features": [
+   "j3-huisiachepic",
+   "area-j3-huisiachepic"
+  ],
+  "shown": "An area on the upper Río Bavispe.",
+  "other": "No gazetteer or source has the name.",
+  "why": "It may be invented or lost."
+ },
+ {
+  "id": "q-parham-house",
+  "title": "Where was the Parham house?",
+  "first_seen": "2-05",
+  "features": [
+   "j3-parham-house",
+   "j3-sk-bar",
+   "area-j3-sk-bar",
+   "j7-sk-bar",
+   "area-j7-sk-bar"
+  ],
+  "shown": "At Cloverdale, with the SK Bar nine miles north by the valley road.",
+  "other": "A few kilometres north of Cloverdale on the Cloverdale road, which would move the SK Bar north too.",
+  "why": "Billy rides south from home and reaches Cloverdale at first light. Bell reads it the same way."
+ },
+ {
+  "id": "q-casas-grandes",
+  "title": "Old Casas Grandes or the new town?",
+  "first_seen": "2-08",
+  "features": [
+   "place-casas-grandes",
+   "j4-casas-grandes",
+   "j4-casas-grandes-doctor",
+   "j5-casas-grandes",
+   "j7-casas-grandes",
+   "j7-casas-grandes-2"
+  ],
+  "shown": "The old town, beside the Paquimé ruins.",
+  "other": "Nuevo Casas Grandes, the railway town 5 km north-east.",
+  "why": "The brothers pass the ruins but ride in over the railway and past the depot, and the only station is in the new town."
+ },
+ {
+  "id": "q-boquilla",
+  "title": "Which La Boquilla?",
+  "first_seen": "3-04",
+  "features": [
+   "place-boquilla",
+   "j4-boquilla",
+   "j5-boquilla",
+   "j5-boquilla-return"
+  ],
+  "shown": "La Boquilla by the lake in Gómez Farías municipio.",
+  "other": "The text also calls it Boquilla y Anexas, which INEGI places 135 km away. Joe Hazelton pins one near Mata Ortiz.",
+  "why": "The name is common, and the lake town fits the ride."
+ },
+ {
+  "id": "q-nahuerichic",
+  "title": "Nahuerichic",
+  "first_seen": "3-04",
+  "features": [
+   "place-nahuerichic"
+  ],
+  "shown": "Nahuerachi, 7 km south-south-west of Madera.",
+  "other": "Bell independently places a Nahuerachic in about the same spot.",
+  "why": "The name differs by a vowel, and nothing yet ties this town to the one in the book."
+ },
+ {
+  "id": "q-san-jose",
+  "title": "Which San José?",
+  "first_seen": "3-08",
+  "features": [
+   "place-san-jose",
+   "j4-san-jose"
+  ],
+  "shown": "San José de Ermita, 48 km north-north-west of La Boquilla.",
+  "other": "Any of several San Josés in the region.",
+  "why": "The name is common. This one fits the brothers' ride north up a river."
+ },
+ {
+  "id": "q-soto-maynez",
+  "title": "Soto Máynez and Santa Ana",
+  "first_seen": "3-12",
+  "features": [
+   "place-soto-maynez"
+  ],
+  "shown": "One point with Santa Ana de Babícora.",
+  "other": "Two towns.",
+  "why": "INEGI gives Soto Máynez as Santa Ana's official name, but the text treats them as separate places."
+ },
+ {
+  "id": "q-alamo",
+  "title": "Which Álamo?",
+  "first_seen": "3-14",
+  "features": [
+   "j5-alamo",
+   "area-j5-alamo"
+  ],
+  "shown": "An area near Galeana.",
+  "other": "Joe Hazelton pins an Álamo in Sonora, 211 km away.",
+  "why": "Two Álamos lie near San Buenaventura, and neither is between it and Galeana."
+ },
+ {
+  "id": "q-namiquipa",
+  "title": "Namiquipa's direction",
+  "first_seen": "3-14",
+  "features": [
+   "place-namiquipa",
+   "j5-namiquipa",
+   "j6-namiquipa",
+   "j7-namiquipa"
+  ],
+  "shown": "The town of Namiquipa.",
+  "other": "The text sends Billy west from Santa Ana to reach it.",
+  "why": "The real town lies 25 km north-north-east of Santa Ana. The text's direction may be loose."
+ },
+ {
+  "id": "q-town-scenes",
+  "title": "Streets and buildings in town",
+  "first_seen": "4-02",
+  "features": [
+   "j7-deming",
+   "j7-silver-city",
+   "j7-el-paso",
+   "j7-deming-2",
+   "j7-deming-3",
+   "j7-silver-city-2",
+   "j7-silver-city-3",
+   "place-deming",
+   "place-silver-city",
+   "place-el-paso"
+  ],
+  "shown": "Each town as one point.",
+  "other": "Bell gives addresses: the Deming bus station, armory and cafés, the Palace Hotel and Bullard Street in Silver City, and streets in El Paso.",
+  "why": "Most need a period directory or fire-insurance map to place exactly."
+ },
+ {
+  "id": "q-sierra-del-nido",
+  "title": "The Sierra del Nido's direction",
+  "first_seen": "4-06",
+  "features": [
+   "place-sierra-del-nido"
+  ],
+  "shown": "The range east-south-east of San Buenaventura.",
+  "other": "The text sees it to the south.",
+  "why": "The text's direction may be loose."
+ },
+ {
+  "id": "q-dog-springs",
+  "title": "Dog Springs",
+  "first_seen": "4-08",
+  "features": [
+   "j7-dog-springs",
+   "area-j7-dog-springs"
+  ],
+  "shown": "The border south of Hermanas.",
+  "other": "Bell and Joe Hazelton put it at the Dog Mountains, 66 km away.",
+  "why": "From the Dog Mountains Billy could not reach Hachita by the next evening with his travois."
+ },
+ {
+  "id": "q-j4-one-day-ride",
+  "title": "Can the brothers ride from San Diego to the opera camp in a day?",
+  "first_seen": "3-01",
+  "features": [
+   "j4-seg-19",
+   "j4-seg-20"
+  ],
+  "shown": "The ride as the book tells it: south from San Diego all day, to the stranded troupe a few miles below Las Varas by evening.",
+  "other": "About 100 km in one day, some 16 hours for a horse at a walk by the route model, so either the book compresses the ride or the camp lies nearer San Diego.",
+  "why": "The map follows the story. The stops on either side are placed by other clues."
+ }
+]

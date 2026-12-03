@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Story layer",
-  "description": "A GeoJSON FeatureCollection of story features (places, areas, journeys, stops, conversations, vignettes). Every feature shares these properties. See docs/plan.md, section 6.",
+  "description": "A GeoJSON FeatureCollection of story features: places, stops, areas, journeys, mountain glyphs, vignettes, landform label lines, water places or context places. Every feature shares the properties in $defs/properties; $defs/layers adds what each layer requires. crossing.validate checks each file against its layer. See docs/design.md, section 6.",
   "type": "object",
   "required": ["type", "features"],
+  "additionalProperties": false,
   "properties": {
-    "type": { "const": "FeatureCollection" },
-    "features": { "type": "array", "items": { "$ref": "#/$defs/feature" } }
+    "type": {"const": "FeatureCollection"},
+    "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}}
   },
   "$defs": {
     "episode": {
@@ -14,50 +15,496 @@
       "type": "string",
       "pattern": "^[1-4]-(0[1-9]|1[0-4])$"
     },
+    "position": {
+      "description": "Longitude and latitude in WGS 84.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {"type": "number", "minimum": -180, "maximum": 180},
+        {"type": "number", "minimum": -90, "maximum": 90}
+      ]
+    },
+    "point": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "additionalProperties": false,
+      "properties": {"type": {"const": "Point"}, "coordinates": {"$ref": "#/$defs/position"}}
+    },
+    "lineString": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "LineString"},
+        "coordinates": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/position"}}
+      }
+    },
+    "polygon": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "Polygon"},
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/position"}}
+        }
+      }
+    },
+    "multiPolygon": {
+      "type": "object",
+      "required": ["type", "coordinates"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "MultiPolygon"},
+        "coordinates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/position"}}}
+        }
+      }
+    },
     "feature": {
       "type": "object",
       "required": ["type", "geometry", "properties"],
+      "additionalProperties": false,
       "properties": {
-        "type": { "const": "Feature" },
-        "geometry": {
-          "type": "object",
-          "required": ["type", "coordinates"],
-          "properties": {
-            "type": { "enum": ["Point", "LineString", "MultiLineString", "Polygon", "MultiPolygon"] }
-          }
-        },
-        "properties": { "$ref": "#/$defs/properties" }
+        "type": {"const": "Feature"},
+        "geometry": {"oneOf": [{"$ref": "#/$defs/point"}, {"$ref": "#/$defs/lineString"}, {"$ref": "#/$defs/polygon"}, {"$ref": "#/$defs/multiPolygon"}]},
+        "properties": {"$ref": "#/$defs/properties"}
       }
     },
     "properties": {
       "type": "object",
-      "required": ["id", "name", "kind", "part", "first_seen", "certainty", "method", "source", "source_licence", "note_safe"],
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "part",
+        "first_seen",
+        "certainty",
+        "method",
+        "source",
+        "source_licence",
+        "note_safe"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-        "name": { "type": "string", "minLength": 1 },
-        "name_in_text": { "type": ["string", "null"] },
-        "kind": { "type": "string", "minLength": 1 },
-        "role": { "enum": ["stop", "passing", "tale", "context", null], "description": "context: a real town the book never names, shown at every reading position so the map is not empty." },
-        "characters": { "type": "array", "items": { "enum": ["billy", "boyd", "wolf", "girl"] } },
-        "journey": { "type": ["string", "null"], "pattern": "^J[1-7]$" },
-        "sequence": { "type": ["integer", "null"], "minimum": 1 },
-        "place_ref": { "type": ["string", "null"], "description": "For a stop: the id of the place it stands for." },
-        "part": { "type": "integer", "minimum": 1, "maximum": 4 },
-        "episode": { "oneOf": [{ "$ref": "#/$defs/episode" }, { "type": "null" }] },
-        "first_seen": { "$ref": "#/$defs/episode" },
-        "pages": { "type": "array", "items": { "type": "string" } },
-        "certainty": { "enum": ["located", "approximate", "inferred", "reported"] },
-        "uncertainty_m": { "type": ["number", "null"], "minimum": 0 },
-        "method": { "enum": ["gazetteer", "computed", "hand-drawn", "narrated-path", "modeled", "schematic", "generated"] },
-        "source": { "type": "string", "minLength": 1 },
-        "source_id": { "type": ["string", "null"] },
-        "source_licence": { "type": "string", "minLength": 1 },
-        "note_safe": { "type": "string" },
-        "note_full": { "type": ["string", "null"] },
-        "reasoning": { "type": ["string", "null"] },
-        "photo_ids": { "type": "array", "items": { "type": "string" } },
-        "vignette": { "type": ["string", "null"] }
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable identifier."},
+        "name": {"type": "string", "minLength": 1, "description": "The name used on the map."},
+        "name_in_text": {
+          "type": ["string", "null"],
+          "description": "Places: the book's own spellings where they differ from name, separated by semicolons."
+        },
+        "kind": {
+          "enum": [
+            "abandoned",
+            "camp",
+            "canyon",
+            "cemetery",
+            "church",
+            "city",
+            "corral",
+            "county",
+            "crossing",
+            "customs",
+            "flat",
+            "inferred-area",
+            "lake",
+            "locale",
+            "mesa",
+            "military",
+            "mine",
+            "pass",
+            "peak",
+            "plain",
+            "plateau",
+            "post-office",
+            "railway",
+            "ranch",
+            "range",
+            "region",
+            "river",
+            "route-segment",
+            "ruin",
+            "sawmill",
+            "school",
+            "sightline",
+            "spring",
+            "station",
+            "stop",
+            "stream",
+            "summit",
+            "tank",
+            "town",
+            "tunnel",
+            "valley",
+            "vignette",
+            "vignette-leader",
+            "well",
+            "windmill"
+          ],
+          "description": "What the feature is. Each layer allows only its own kinds (see $defs/layers)."
+        },
+        "role": {
+          "enum": ["stop", "passing", "tale", "context", null],
+          "description": "context: a real town the book never names, shown at every reading position so the map is not empty."
+        },
+        "characters": {"type": "array", "items": {"enum": ["billy", "boyd", "wolf", "girl"]}, "description": "Who is there, or who travels the segment."},
+        "journey": {"type": ["string", "null"], "pattern": "^J[1-7]$", "description": "Stops and route segments: their journey. Vignettes: the journey of the stop the drawing stands for; for a place, of its first stop in reading order (or, where no journey stops there, of the nearest stop in the drawing's episode). The map draws the drawings of other journeys lighter."},
+        "sequence": {"type": ["integer", "null"], "minimum": 1, "description": "Stops and route segments: the order within the journey."},
+        "place_ref": {
+          "type": ["string", "null"],
+          "description": "For a stop: the id of the place it stands for. For a vignette: the id of the stop or place it stands for, or of the journey leg (route segment) its point lies along (decision 0066)."
+        },
+        "part": {"type": "integer", "minimum": 1, "maximum": 4, "description": "The Part of the novel, 1 to 4."},
+        "episode": {"oneOf": [{"$ref": "#/$defs/episode"}, {"type": "null"}], "description": "The Part and episode where it happens, for example 1-09."},
+        "first_seen": {"$ref": "#/$defs/episode", "description": "The earliest episode in which the feature may appear. The map hides it from readers who have not reached that episode."},
+        "pages": {"type": "array", "items": {"type": "string"}, "description": "Pages in the Vintage paperback."},
+        "certainty": {"enum": ["located", "approximate", "inferred", "reported"], "description": "How sure the map is: located (named and found), approximate (the point stands in for something bigger), inferred (worked out from clues) or reported (a character tells of it)."},
+        "travel": {
+          "enum": ["foot", "truck", "car", "bus", "train", "reported", null],
+          "description": "Route segments: how the leg was travelled. Null for horseback (on J1, the wolf on foot); reported where the book only tells of the leg in summary or through someone else's account."
+        },
+        "uncertainty_m": {"type": ["number", "null"], "minimum": 0, "description": "A rough radius of doubt, in metres."},
+        "method": {
+          "enum": ["gazetteer", "computed", "hand-drawn", "narrated-path", "modeled", "schematic", "generated"],
+          "description": "How the geometry was made: a gazetteer match, computed, hand-drawn, a path the text names, modelled, a schematic curve, or generated from elevation."
+        },
+        "source": {"type": "string", "minLength": 1, "description": "Where the geometry or name came from."},
+        "source_id": {"type": ["string", "null"], "description": "The feature's identifier in that source."},
+        "source_licence": {"type": "string", "minLength": 1, "description": "The licence of that source."},
+        "note_safe": {"type": "string", "description": "A short note in this site's own words that gives nothing away."},
+        "note_full": {"type": ["string", "null"], "description": "A note that may tell of later episodes. The map shows it only when the reader shows everything."},
+        "reasoning": {"type": ["string", "null"], "description": "Inferred features: the clues used, in plain words."},
+        "synopsis": {
+          "type": ["string", "null"],
+          "description": "Stops: what happens at the stop, in one to three sentences of the site's own words, up to the end of its episode (decision 0051). Null where none is written yet."
+        },
+        "outline_rule": {
+          "type": ["string", "null"],
+          "description": "Inferred areas: how the outline was drawn. A draft is the stop's area (the ground within uncertainty_m of the pin) cut by a rule to the ground its reasoning describes (crossing.area_drafts, decision 0020); null where nothing cut the area."
+        },
+        "drawn": {
+          "type": "string",
+          "description": "Route segments: how the line was drawn (traced on a named road or river, computed as a least-cost path, or drawn as a curve), in words for the reader (decision 0032)."
+        },
+        "drawn_detail": {
+          "type": "string",
+          "description": "Route segments traced or modelled: the technical side of drawn (the dataset and features read, the grid, the smoothing, the model version), for data users. The card does not show it."
+        },
+        "cost_model": {
+          "type": "string",
+          "description": "Route segments with method modeled: the least-cost model version that drew the line (crossing.least_cost, decision 0021)."
+        },
+        "straight_road": {
+          "type": "boolean",
+          "description": "Inferred areas: the outline follows a straight line between towns, standing in for an old road no source maps yet."
+        },
+        "historical": {
+          "type": "boolean",
+          "description": "Context places: the gazetteer names the feature \"(historical)\", that is gone or no longer in use; the name is given without it."
+        },
+        "leads": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Places, stops and areas: second sources that place the feature too, and whether they agree with this map's point (decision 0065). A lead states a fact in words, never a coordinate: the second sources' own points are not republished.",
+          "items": {
+            "type": "object",
+            "required": ["source", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "enum": ["bell-2000", "reddit-gaia"],
+                "description": "bell-2000: James Luther Bell, Contextualizing Cormac McCarthy's Border Trilogy: An Annotative Approach, PhD dissertation, Texas Tech University, 2000. In copyright: facts used and cited by page, text not copied. Credit \"Bell 2000\". reddit-gaia: Joe Hazelton's Gaia GPS map of The Crossing, shared on r/cormacmccarthy. Credited with the author's permission, which is not a licence: his pins are not copied into this data. Credit \"Joe Hazelton's map\"."
+              },
+              "relation": {
+                "enum": ["agrees", "differs"],
+                "description": "agrees: the source puts the feature where this map does. differs: it puts it more than 10 km away, and this map keeps its own point."
+              },
+              "page": {"type": "string", "pattern": "^[0-9]+(–[0-9]+)?$", "description": "bell-2000: the page of the dissertation."},
+              "distance_km": {
+                "type": "number",
+                "minimum": 0,
+                "description": "How far the source's point is from this map's, in whole kilometres."
+              },
+              "note": {"type": "string", "minLength": 1, "description": "A short note in this site's own words."},
+              "first_seen": {
+                "$ref": "#/$defs/episode",
+                "description": "Only where the lead itself would reveal a later episode than its feature's; otherwise it shows with the feature."
+              }
+            }
+          }
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Places, stops and areas: short notes of local history, in this site's own words and cited by page (decision 0071). The card shows each as a \"Local history\" line from its first_seen on.",
+          "items": {
+            "type": "object",
+            "required": ["note", "source", "page", "first_seen"],
+            "additionalProperties": false,
+            "properties": {
+              "note": {"type": "string", "minLength": 1, "description": "One or two sentences in this site's own words."},
+              "source": {
+                "enum": ["bell-2000"],
+                "description": "bell-2000: James Luther Bell's dissertation (2000), as in leads. Credit \"Bell 2000\"."
+              },
+              "page": {"type": "string", "pattern": "^[0-9]+(–[0-9]+)?$", "description": "The page or pages of the source the note cites."},
+              "first_seen": {
+                "$ref": "#/$defs/episode",
+                "description": "The episode the note shows from: never before its feature's, and later where the note would tell of a later episode."
+              }
+            }
+          }
+        },
+        "photo_ids":{"type": "array", "items": {"type": "string"}, "description": "The photos shown on the card, by their id in photos.json."},
+        "vignette": {"type": ["string", "null"], "description": "Vignettes: the drawing's name in the map sprite."},
+        "stands_for": {"type": "string", "description": "Vignettes: what the drawing stands for in the book."},
+        "label": {"type": "string", "description": "Vignettes: the short caption drawn under the drawing."},
+        "side": {"enum": ["n", "ne", "e", "se", "s", "sw", "w", "nw"], "description": "Vignettes: the side of the point the drawing is drawn on, beside the pin rather than on it: the side where it covers the fewest stops, route lines and other drawings (crossing.build_vignettes), unless the seed fixes it."},
+        "credit": {"type": "string", "description": "Vignettes: how the drawing was made and from what sources, with their licences."},
+        "min_zoom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24,
+          "description": "Vignettes: the first zoom at which the drawing may show; it shows at every zoom above it. crossing.build_vignettes raises the seed's zoom where the drawing would cover a stop or a route line further out, and says so in its reasoning."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Vignettes: 1 wins a collision over 2, and 2 over 3."
+        },
+        "elevation_m": {"type": "number", "description": "Mountain glyphs: summit elevation."},
+        "prominence_m": {
+          "type": ["number", "null"],
+          "description": "Mountain glyphs: topographic prominence; null where the key col lies outside the DEM. For a pass, the prominence of the summit whose key col it is."
+        },
+        "size": {"enum": ["small", "medium", "large"], "description": "Mountain glyphs: size class from prominence."},
+        "glyph": {"type": "integer", "minimum": 1, "description": "Mountain glyphs: which drawn shape."},
+        "flip": {"type": "boolean", "description": "Mountain glyphs: whether the drawing is mirrored."},
+        "glyph_scale": {"type": "number", "description": "Mountain glyphs: the drawing's scale, set by a fixed rule so the same summit always looks the same."},
+        "glyph_rotate": {"type": "number", "description": "Mountain glyphs: the drawing's small turn, in degrees, set by the same rule."},
+        "name_code": {
+          "type": ["string", "null"],
+          "description": "Mountain glyphs: the matched name's GeoNames code or GNIS class (gnis:<class>)."
+        },
+        "landform": {
+          "enum": ["peak", "dome", "mesa", "butte", "cone", "ridge", "pass"],
+          "description": "Mountain glyphs: which glyph family, from crossing.landforms."
+        },
+        "landform_source": {
+          "enum": ["name", "dem", "default"],
+          "description": "Mountain glyphs: the evidence that gave the landform the most points."
+        },
+        "name_source": {
+          "type": "string",
+          "pattern": "^(gnis|geonames|gmba|wikidata|this-site):.+$",
+          "description": "Landforms: the gazetteer record the name and anchor point come from, as source:id."
+        },
+        "axis": {
+          "enum": ["gmba", "gnis", "dem"],
+          "description": "Landforms: how the line was found: the long axis of the GMBA outline, a GNIS valley's mouth and head, or the long axis of the ground around the point in the Copernicus DEM (decision 0020)."
+        },
+        "elongation": {
+          "type": ["number", "null"],
+          "minimum": 1,
+          "description": "Landforms: how much longer than wide the landform is (1 for round); null for GNIS valleys."
+        },
+        "len_m": {"type": "integer", "minimum": 0, "description": "Landforms: the label line's length in metres."},
+        "mpp0": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Landforms: metres per pixel at zoom 0 (256 px tiles) at the line's middle, for spacing the letters to fill the line."
+        }
+      }
+    },
+    "layers": {
+      "places": {
+        "description": "Places the book names, and context towns.",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/point"},
+                "properties": {
+                  "required": ["role", "characters", "journey"],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "range",
+                        "stream",
+                        "valley",
+                        "spring",
+                        "locale",
+                        "town",
+                        "city",
+                        "county",
+                        "pass",
+                        "summit",
+                        "canyon",
+                        "plain",
+                        "ruin",
+                        "ranch",
+                        "river",
+                        "crossing",
+                        "military"
+                      ]
+                    },
+                    "role": {"enum": ["stop", "passing", "tale", "context"]}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "stops": {
+        "description": "The stops of each journey, in order.",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/point"},
+                "properties": {
+                  "required": ["journey", "sequence", "place_ref", "uncertainty_m", "characters"],
+                  "properties": {
+                    "kind": {"enum": ["stop"]},
+                    "journey": {"type": "string"},
+                    "sequence": {"type": "integer"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "areas": {
+        "description": "Inferred areas around uncertain stops, and named regions.",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"oneOf": [{"$ref": "#/$defs/polygon"}, {"$ref": "#/$defs/multiPolygon"}]},
+                "properties": {
+                  "required": ["journey", "place_ref", "uncertainty_m"],
+                  "properties": {"kind": {"enum": ["inferred-area", "region"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "journeys": {
+        "description": "Route segments between consecutive stops, and the false-dawn sightline.",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/lineString"},
+                "properties": {
+                  "required": ["journey", "sequence", "travel", "characters"],
+                  "properties": {"kind": {"enum": ["route-segment", "sightline"]}, "journey": {"type": "string"}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "mountain_glyphs": {
+        "description": "Summits and passes drawn as glyphs. landform is added by crossing.landforms after crossing.peaks.",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/point"},
+                "properties": {
+                  "required": [
+                    "elevation_m",
+                    "prominence_m",
+                    "size",
+                    "glyph",
+                    "flip",
+                    "glyph_scale",
+                    "glyph_rotate",
+                    "name_code",
+                    "landform",
+                    "landform_source"
+                  ],
+                  "properties": {"kind": {"enum": ["peak", "pass"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "landforms": {
+        "description": "A label line along each range, valley, plain, mesa and plateau, for its name in spaced capitals (crossing.landform_axes).",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/lineString"},
+                "properties": {
+                  "required": ["place_ref", "name_source", "axis", "elongation", "len_m", "mpp0"],
+                  "properties": {"kind": {"enum": ["range", "valley", "plain", "mesa", "plateau"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "water_places": {
+        "description": "Springs, wells, tanks, ranches and stations along the journeys, from GNIS and GeoNames, with the book's own springs and ranches (crossing.water_places).",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/point"},
+                "properties": {
+                  "required": ["source_id", "place_ref"],
+                  "properties": {"kind": {"enum": ["spring", "well", "tank", "ranch", "station"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "context_places": {
+        "description": "Forts, ghost towns, mines, sawmills, churches, cemeteries, schools, post offices, corrals, named wells, dry lakes and flats along the journeys, from GNIS (with its national file of 2021) and GeoNames (crossing.context_places).",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"$ref": "#/$defs/point"},
+                "properties": {
+                  "required": ["source_id", "historical"],
+                  "properties": {"kind": {"enum": ["abandoned", "camp", "cemetery", "church", "corral", "customs", "flat", "lake", "military", "mine", "post-office", "railway", "ranch", "ruin", "sawmill", "school", "station", "tunnel", "well", "windmill"]}}
+                }
+              }
+            }
+          }
+        }
+      },
+      "vignettes": {
+        "description": "Anchors for the decorative drawings, and their leaders.",
+        "properties": {
+          "features": {
+            "items": {
+              "properties": {
+                "geometry": {"oneOf": [{"$ref": "#/$defs/point"}, {"$ref": "#/$defs/lineString"}]},
+                "properties": {
+                  "required": ["place_ref"],
+                  "properties": {"kind": {"enum": ["vignette", "vignette-leader"]}},
+                  "if": {"properties": {"kind": {"const": "vignette"}}},
+                  "then": {"required": ["vignette", "stands_for", "min_zoom", "priority", "journey"]}
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

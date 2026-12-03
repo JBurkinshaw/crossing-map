@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open questions",
+  "description": "Judgement calls about where something is: what the map shows, the other reading and why. Each names the features concerned and the episode from which it may be shown.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "title", "first_seen", "features", "shown", "other", "why"],
+    "properties": {
+      "id": {"type": "string", "pattern": "^q-[a-z0-9]+(-[a-z0-9]+)*$"},
+      "title": {"type": "string", "minLength": 1},
+      "first_seen": {
+        "type": "string",
+        "pattern": "^[1-4]-(0[1-9]|1[0-4])$",
+        "description": "The earliest episode at which the question gives nothing away; no earlier than any of its features."
+      },
+      "features": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "Ids of the story features the question concerns; empty when it concerns a place the map does not draw."
+      },
+      "shown": {"type": "string", "minLength": 1, "description": "What the map shows."},
+      "other": {"type": "string", "minLength": 1, "description": "The other reading."},
+      "why": {"type": "string", "minLength": 1, "description": "Why the map shows what it does."},
+      "detail": {"type": "string", "minLength": 1, "description": "Optional. A few sentences more, with the numbers behind the call, folded on the card."},
+      "other_at": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["coordinates", "radius_km", "label"],
+        "description": "Optional. Where the other reading would put the feature: a ring the reader can show on the map.",
+        "properties": {
+          "coordinates": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Longitude and latitude, WGS 84."},
+          "radius_km": {"type": "number", "exclusiveMinimum": 0, "maximum": 50},
+          "label": {"type": "string", "minLength": 1}
+        }
+      },
+      "evidence": {
+        "type": "array",
+        "description": "Optional. Links to how the call was made: repository paths, opened on GitHub.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label", "path"],
+          "properties": {"label": {"type": "string", "minLength": 1}, "path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_./-]*$"}}
+        }
+      }
+    }
+  }
+}

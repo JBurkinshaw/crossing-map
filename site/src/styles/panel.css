@@ -1,0 +1,948 @@
+/* Phones (Drawer.tsx, which uses the same width): the panel is a bottom drawer, peek (the stepper, with room for
+   a stop name of two lines, PEEK_PX in Drawer.tsx), half or full height, over the foot of the map. The map stops at
+   the drawer's top at peek and half height, so its own controls and attribution stay clear of it; at full height
+   it keeps its half-height size. */
+:root {
+  --peek: 112px;
+}
+@media (max-width: 720px) {
+  .map-area {
+    inset: 0 0 50% 0;
+  }
+  .app[data-drawer='peek'] .map-area {
+    bottom: calc(var(--peek) + env(safe-area-inset-bottom));
+  }
+}
+
+.drawer {
+  z-index: 5;
+  top: auto;
+  left: 0;
+  width: auto;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  border-left: 0;
+  border-top: 1px solid var(--ink);
+  box-shadow: 0 -2px 10px var(--veil);
+  transition: height 0.2s ease-out;
+}
+
+.drawer[data-height='peek'] {
+  height: calc(var(--peek) + env(safe-area-inset-bottom));
+}
+
+.drawer[data-height='full'] {
+  height: 92%;
+}
+
+.drawer.is-dragging {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transition: none;
+  }
+}
+
+/* The handle: a full-width strip, 32 px tall, with a grip bar. */
+.drawer-handle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.drawer-handle span {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink-faint);
+}
+
+.drawer-peek {
+  flex: none;
+  padding: 4px 14px 16px;
+}
+
+.drawer .stepper {
+  margin: 0;
+}
+
+.drawer .stepper button {
+  flex: none;
+  min-width: 76px;
+}
+
+.stepper-stop {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  align-content: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* The stop's name, whole on two lines where it can be. */
+.stepper-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 18px 16px;
+}
+
+.drawer-body > * + * {
+  margin-top: 12px;
+}
+
+.journey-pick {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.journey-pick select {
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+.stop h2 {
+  margin: 4px 0;
+  font-size: 1.35rem;
+  font-weight: normal;
+}
+
+.stop-count,
+.meta {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+.stop p,
+.maplibregl-popup-content p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.stepper {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.stepper button {
+  flex: 1;
+  min-height: 44px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stop-list {
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: 0.9rem;
+}
+
+.stop-list button {
+  padding: 3px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stop-list button[aria-current] {
+  text-decoration: underline;
+}
+
+.elsewhere {
+  font-size: 0.85rem;
+}
+
+/* Folded sections: the stop's placement, all stops, places named elsewhere. */
+details.more {
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ink-faint);
+}
+
+/* All stops sits between the stepper and the stop: ruled off below too, so the stop reads as its own part. */
+details.all-stops {
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink-faint);
+}
+
+details.more summary,
+.placement summary,
+.synopsis summary {
+  min-height: 32px;
+  padding: 6px 0;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.placement summary,
+.synopsis summary {
+  font-style: italic;
+  color: var(--ink-faint);
+}
+
+details.more summary:focus-visible,
+.placement summary:focus-visible,
+.synopsis summary:focus-visible,
+.spanish-here > summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.elsewhere ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* The panel's header: what the site is, with About and Introduction beside it, on one line where it fits. */
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.panel-title {
+  margin: 0;
+}
+
+.panel-header nav {
+  display: flex;
+  gap: 12px;
+  font-style: italic;
+}
+
+/* In the phone drawer the header comes last but for the page links, whose rule closes it. */
+.drawer .panel-header {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Links to the site's other pages, at the foot of the panel. */
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 20px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--ink-faint);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+/* A button that reads as one of the links beside it (the panel's Introduction link, the About page). */
+button.link {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  background: none;
+  cursor: pointer;
+}
+
+button.link:focus-visible,
+.panel-header a:focus-visible,
+.introduction-more:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The introduction is the progress dialog's first step; its "More about this map" is a link beside the buttons. */
+.introduction-more {
+  align-self: center;
+  margin-left: 6px;
+  color: inherit;
+}
+
+/* Reading progress: the badge at the top of the panel and its dialog. Nothing here moves. */
+.progress-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+
+.progress-dialog {
+  box-sizing: border-box;
+  width: min(480px, calc(100% - 24px));
+  padding: 20px 22px;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.progress-dialog::backdrop {
+  background: var(--veil);
+}
+
+.progress-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: normal;
+}
+
+.progress-dialog p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* The first step's question, and its two answers: full-width, so either is one easy tap on a phone. */
+.progress-dialog .progress-question {
+  margin: 18px 0 8px;
+  font-size: 1.1rem;
+}
+
+.progress-answers {
+  display: grid;
+  gap: 8px;
+}
+
+.progress-answers button {
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The second step: the episode picker, then the percentage and page shortcuts in smaller type. */
+.progress-episode {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 0;
+  padding: 4px 8px;
+  border: 1px solid var(--ink);
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.progress-shortcuts label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.progress-number {
+  white-space: nowrap;
+}
+
+.progress-shortcuts input {
+  width: 5em;
+  min-height: 36px;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.progress-shortcuts p {
+  margin: 2px 0 0;
+}
+
+.progress-choice {
+  margin-top: 8px;
+}
+
+.progress-choice p {
+  margin: 4px 0 0;
+}
+
+.progress-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.progress-actions button {
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.progress-actions button.primary,
+.progress-confirm button:first-child {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.progress-badge:focus-visible,
+.progress-actions button:focus-visible,
+.progress-answers button:focus-visible,
+.progress-episode:focus-visible,
+.progress-shortcuts input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Search: one box for places, stops and the Spanish, with a Part filter. */
+.search {
+  margin-bottom: 12px;
+}
+
+.search-row {
+  display: flex;
+  gap: 6px;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font: inherit;
+  color: inherit;
+}
+
+/* "Search in:" and the Part, under the box. */
+.search-part {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.search-part select {
+  padding: 2px 4px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-style: normal;
+}
+
+.search .meta[role='status'] {
+  margin: 6px 0 2px;
+}
+
+.search-results {
+  max-height: 40vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border-bottom: 1px solid var(--ink-faint);
+}
+
+.search-results button {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 2px;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  background: none;
+  text-align: left;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.search-results button:hover,
+.search-results button:focus-visible {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.search-row input:focus-visible,
+.search-part select:focus-visible,
+.search-results button:focus-visible,
+.place-card .close:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+/* The Spanish in italic, as the book sets it; our English in roman. */
+.es {
+  font-style: italic;
+}
+
+/* A place's photos (decision 0067): a frame of fixed height, so stepping between photos of other shapes moves
+   nothing below it, with the photo whole inside it on the paper. The arrows are round and sit on the frame's edges,
+   with the count in its corner, as image galleries put them: nothing like the stop stepper's full-width row of word
+   buttons, so they read as the photo's and not the journey's. The credit is the faint meta line of the card's
+   source. Lower on phones, where the drawer is short. */
+.photo {
+  margin: 10px 0;
+}
+
+.photo-frame {
+  position: relative;
+  height: 200px;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-arrow {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  padding: 0;
+  border: 1px solid var(--ink-faint);
+  border-radius: 50%;
+  background: rgba(247, 245, 230, 0.85);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.photo-arrow.previous {
+  left: 6px;
+}
+
+.photo-arrow.next {
+  right: 6px;
+}
+
+.photo-arrow:hover {
+  background: var(--paper);
+}
+
+.photo-count {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  background: rgba(247, 245, 230, 0.85);
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+
+.photo-credit {
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* The card for a place or area picked on the map or in search. */
+.place-card {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+}
+
+.place-card h2 {
+  margin: 0 28px 4px 0;
+  font-size: 1.25rem;
+  font-weight: normal;
+}
+
+.place-card p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.place-card .close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.place-card h3,
+.stop h3 {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+}
+
+/* The stop's episode, under its name: which Part and episode, then the episode's summary. Both are in the faint
+   meta style, as context for the stop's own synopsis below them (decision 0052). */
+.stop-episode p {
+  margin: 2px 0 6px;
+}
+
+.stop .stop-episode p.meta {
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+/* A thin rule between the episode's text and the stop's own, so they read as two things. */
+.stop-episode + .synopsis {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ink-faint);
+}
+
+/* The stop's synopsis, under the episode's summary: in full, or folded while its episode is being read. The fold's
+   summary is styled with "How this was placed", the panel's other fold of extra detail. */
+.synopsis p {
+  margin: 2px 0 6px;
+}
+
+/* "Spanish here" folds under its heading: the heading sits inside the summary, beside the disclosure marker. */
+.spanish-here > summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.spanish-here > summary h3 {
+  display: inline;
+}
+
+/* "Spanish here": each line's opening and our English, with its fine print folded under "About this translation". */
+.translations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.translations li {
+  padding: 6px 0 6px 8px;
+  border-left: 2px solid transparent;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.translations li[aria-current] {
+  border-left-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.translations .en {
+  margin: 2px 0;
+}
+
+.translation-about summary {
+  cursor: pointer;
+}
+
+.translation-about p {
+  margin: 2px 0 0 12px;
+  font-size: inherit;
+}
+
+/* The line under a stop worked out to an area, and the button that frames the area. */
+.stop-area p {
+  margin-bottom: 6px;
+}
+
+/* Talk on the road from the current stop, and reading on from the last stop reached: each ruled off from the
+   stop's own text, with a full-width button. */
+.road-ahead,
+.read-on {
+  margin-top: 14px;
+  padding-top: 2px;
+  border-top: 1px solid var(--ink-faint);
+}
+
+.next-stop {
+  margin-top: 14px;
+}
+
+.road-lines,
+.show-area,
+.next-stop,
+.read-on button {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.road-lines:hover,
+.show-area:hover,
+.next-stop:hover,
+.read-on button:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* Back or Next has just changed journey (decision 0058), and the note at a journey's last stop. */
+.journey-change {
+  margin: 4px 0 10px;
+  padding-left: 8px;
+  border-left: 3px solid var(--ink-faint);
+  font-style: italic;
+}
+
+.journey-end {
+  margin-top: 14px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ink-faint);
+}
+
+/* Lines grouped by episode, when a long list spans more than one. */
+.translation-group summary {
+  min-height: 32px;
+  padding: 6px 0;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.text-button {
+  margin-top: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* An open question on a card or the Open questions page: what is shown, the other reading, and why. */
+.open-question {
+  margin: 10px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.open-question h3,
+.open-question summary {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: normal;
+}
+
+/* Folded on a card or a stop (OpenQuestions.tsx). */
+.open-question summary {
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.open-question dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 8px;
+  margin: 0;
+}
+
+.open-question dt {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.open-question dd {
+  margin: 0;
+}
+
+/* How an inferred area was drawn: a quieter note than an open question, in the same frame. */
+.area-outline {
+  margin: 10px 0;
+  padding: 6px 10px;
+  border-left: 3px dotted var(--ink-faint);
+  font-size: 0.85rem;
+}
+
+.area-outline h3 {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.area-outline p {
+  margin: 0 0 4px;
+}
+
+.correction {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* An open question's extras (decision 0063): the other reading on the map, and more about the call. */
+.show-other {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px dashed var(--ink);
+  background: var(--paper);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.show-other:hover,
+.show-other[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.question-detail {
+  margin-top: 6px;
+}
+
+.question-detail summary {
+  font-style: italic;
+  cursor: pointer;
+}
+
+.question-detail p {
+  margin: 4px 0;
+}
+
+.question-detail .evidence {
+  font-size: 0.8rem;
+}
+
+/* Phones and touch screens (decision 0060). Type: nothing under about 14.5 px, the stop's own text at 16 px, and
+   the episode's summary upright, as small, italic and faint together are hard to read on a phone. Targets: every
+   control in the panel at least 44 px tall. */
+@media (max-width: 720px) {
+  .meta,
+  .stop-count,
+  .stop .stop-episode p.meta,
+  .panel-header,
+  .site-links,
+  .search-part,
+  .journey-pick,
+  .elsewhere,
+  .correction,
+  .control-note,
+  .control-label {
+    font-size: 0.9rem;
+  }
+  .stop .stop-episode p.meta + p.meta {
+    font-style: normal;
+  }
+  .photo-frame {
+    height: 160px;
+  }
+  .stop p,
+  .place-card p {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .open-question,
+  .open-question summary,
+  .area-outline,
+  .translations,
+  details.more summary,
+  .placement summary,
+  .synopsis summary {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  .progress-badge,
+  .journey-pick select,
+  .search-row input,
+  .search-part select,
+  .search-results button {
+    min-height: 44px;
+  }
+  details.more summary,
+  .placement summary,
+  .synopsis summary,
+  .open-question summary,
+  .translation-group summary,
+  .translation-about summary,
+  .spanish-here > summary {
+    min-height: 44px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    box-sizing: border-box;
+  }
+  .panel-header a,
+  .panel-header button.link,
+  .site-links a,
+  .correction a,
+  .text-button {
+    display: inline-block;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .stop-list button {
+    padding: 10px 0;
+  }
+  .place-card .close {
+    width: 44px;
+    height: 44px;
+  }
+  .photo-arrow {
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+  }
+}

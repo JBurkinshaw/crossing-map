@@ -1,0 +1,81 @@
+:root {
+  /* The sheet's cream, for everything off the map: the frame's margin, the panel, the cards and the pages. As on
+     the Wheeler sheets (70A: a #f7f6e5 margin round a #ebdebd under-tint), the map is the darker paper, set in
+     tokens.ts, and the sheet round it a step lighter. */
+  --paper: #f7f5e6;
+  --ink: #2b2118;
+  /* 0.7 over the cream paper gives 5.2:1, for small italic text (WCAG AA). */
+  --ink-faint: rgba(43, 33, 24, 0.7);
+  --alert: #8a2b1b;
+  --veil: rgba(43, 33, 24, 0.35);
+  --panel-width: 380px;
+  font-family: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Where the map has little room beside the panel (a phone on its side, an upright tablet), a narrower panel
+   (decision 0060). styles/map.css holds the rest of both layouts. */
+@media (min-width: 721px) and (max-height: 500px), (min-width: 721px) and (max-width: 1024px) and (orientation: portrait) {
+  :root {
+    --panel-width: 300px;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.app {
+  position: relative;
+  height: 100%;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* One focus ring everywhere the keyboard goes, in the map's ink. */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The map fills its box, so its ring sits inside. */
+.maplibregl-canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--panel-width);
+  box-sizing: border-box;
+  padding: 16px max(18px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) 18px;
+  overflow-y: auto;
+  background: var(--paper);
+  border-left: 1px solid var(--ink);
+}
+
+/* The map sits beside the panel on desktop and above it on phones. */
+.map-area {
+  position: absolute;
+  inset: 0 var(--panel-width) 0 0;
+}
+
+
+a {
+  color: inherit;
+}
