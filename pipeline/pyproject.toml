@@ -8,7 +8,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "jsonschema>=4.26.0",
-    "numpy>=2.0",
+    "numpy>=2.5.5",
     "pillow>=13.0.0",
     "pyarrow>=26.0.1",
     "pyproj>=3.8.0",
@@ -21,7 +21,7 @@ dependencies = [
 # Only crossing.translations needs these.
 translations = [
     "lingua-language-detector>=2.2.0",
-    "pypdf>=7.0.1",
+    "pypdf>=7.2.0",
     "rapidfuzz>=3.14.6",
 ]
 
@@ -33,7 +33,7 @@ art = [
 [dependency-groups]
 dev = [
     "pytest>=8",
-    "ruff>=0.8",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
